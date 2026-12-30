@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resgate — Jogo de Naves</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="dot" aria-hidden="true"></span>
+                <h1>RESGATE</h1>
+            </div>
+            <div class="topbar-actions">
+                <span class="best-badge">Recorde: <strong id="best-score">0</strong></span>
+                <button type="button" id="btn-mute" class="icon-btn" aria-label="Alternar som" title="Som (M)">🔊</button>
+                <button type="button" id="btn-pause" class="icon-btn" aria-label="Pausar jogo" title="Pausar (P)" disabled>⏸</button>
+            </div>
+        </header>
+
+        <section class="stage-wrap" aria-label="Área do jogo">
+            <canvas id="game-canvas" width="960" height="540"></canvas>
+
+            <div class="hud" id="hud" aria-live="polite">
+                <div class="hud-group">
+                    <div class="hud-item">
+                        <span class="hud-label">Pontos</span>
+                        <span class="hud-value" id="hud-score">0</span>
+                    </div>
+                    <div class="hud-item ok">
+                        <span class="hud-label">Salvos</span>
+                        <span class="hud-value" id="hud-saved">0</span>
+                    </div>
+                    <div class="hud-item danger">
+                        <span class="hud-label">Perdidos</span>
+                        <span class="hud-value" id="hud-lost">0</span>
+                    </div>
+                </div>
+
+                <div class="energy-wrap" aria-label="Energia">
+                    <span class="hud-label">Energia</span>
+                    <div class="energy-bars" id="energy-bars">
+                        <span class="bar active"></span>
+                        <span class="bar active"></span>
+                        <span class="bar active"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overlay" id="overlay-start">
+                <div class="card">
+                    <p class="eyebrow">Missão de Resgate · HTML5 Canvas</p>
+                    <h2>RESGATE</h2>
+                    <p class="desc">
+                        Pilote sua aeronave, destrua drones e blindados inimigos e resgate
+                        os sobreviventes na estrada antes que sejam atingidos.
+                    </p>
+                    <ul class="controls-grid">
+                        <li><kbd>W</kbd><kbd>S</kbd> ou <kbd>↑</kbd><kbd>↓</kbd><span>Mover aeronave</span></li>
+                        <li><kbd>D</kbd> ou <kbd>Espaço</kbd><span>Disparar</span></li>
+                        <li><kbd>P</kbd><span>Pausar / Retomar</span></li>
+                        <li><kbd>M</kbd><span>Ligar / Desligar som</span></li>
+                    </ul>
+                    <button type="button" id="btn-start" class="btn-primary">Iniciar Missão</button>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="overlay-pause">
+                <div class="card compact">
+                    <h2>Jogo Pausado</h2>
+                    <p class="desc">Pressione <kbd>P</kbd> ou clique abaixo para continuar.</p>
+                    <button type="button" id="btn-resume" class="btn-primary">Continuar</button>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="overlay-gameover">
+                <div class="card">
+                    <p class="eyebrow danger-text">Energia Esgotada</p>
+                    <h2>GAME OVER</h2>
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <span>Pontuação</span>
+                            <strong id="final-score">0</strong>
+                        </div>
+                        <div class="stat">
+                            <span>Salvos</span>
+                            <strong id="final-saved">0</strong>
+                        </div>
+                        <div class="stat">
+                            <span>Perdidos</span>
+                            <strong id="final-lost">0</strong>
+                        </div>
+                        <div class="stat">
+                            <span>Recorde</span>
+                            <strong id="final-best">0</strong>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-restart" class="btn-primary">Jogar Novamente</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="touch-controls" aria-label="Controles móveis">
+            <div class="touch-move">
+                <button type="button" id="touch-up" class="touch-btn" aria-label="Subir">▲</button>
+                <button type="button" id="touch-down" class="touch-btn" aria-label="Descer">▼</button>
+            </div>
+            <button type="button" id="touch-fire" class="touch-btn fire" aria-label="Disparar">ATIRAR</button>
+        </footer>
+    </main>
+
+    <script src="js/audio.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>
